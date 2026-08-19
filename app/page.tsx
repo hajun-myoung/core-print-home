@@ -241,7 +241,7 @@ export default function Home() {
             <p className="section-label">VALIDATION</p>
             <h2>
               말보다 먼저,
-              <br /> 데이터로 증명합니다.
+              <br /> 데이터로.
             </h2>
           </div>
           <div className="validation-list">
@@ -320,7 +320,7 @@ export default function Home() {
           <div className="team-grid">
             <article>
               <div className="avatar avatar-one">M</div>
-              <h3>명하준</h3>
+              <h3>명하준(Denver)</h3>
               <span>대표 · 소프트웨어 개발</span>
               <p>
                 알고리즘과 제품 아키텍처를 설계하고 CorePrint의 기술 개발을
@@ -369,7 +369,7 @@ export default function Home() {
           CORE<span>PRINT</span>
         </div>
         <div className="footer-copy">
-          <span>공간 패턴 기반 출력 최적화 소프트웨어</span>
+          <span>공간 패턴 기반 출력 최적화 소프트웨어, 예비창업단계</span>
           <span>© 2026 CorePrint</span>
         </div>
         <a href="mailto:fe.dev.denver@gmail.com">fe.dev.denver@gmail.com</a>
