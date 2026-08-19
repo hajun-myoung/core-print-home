@@ -10,18 +10,20 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="CorePrint 홈">
-          CORE<span>PRINT</span>
-        </a>
-        <nav aria-label="주요 메뉴">
-          <a href="#technology">기술</a>
-          <a href="#product">제품</a>
-          <a href="#business">도입</a>
-          <a href="#team">팀</a>
-        </nav>
-        <a className="header-cta" href="mailto:fe.dev.denver@gmail.com">
-          도입 문의
-        </a>
+        <div className="site-header-contents">
+          <a className="brand" href="#top" aria-label="CorePrint 홈">
+            CORE<span>PRINT</span>
+          </a>
+          <nav aria-label="주요 메뉴">
+            <a href="#technology">기술</a>
+            <a href="#product">제품</a>
+            <a href="#business">도입</a>
+            <a href="#team">팀</a>
+          </nav>
+          <a className="header-cta" href="mailto:fe.dev.denver@gmail.com">
+            도입 문의
+          </a>
+        </div>
       </header>
 
       <section className="hero" id="top">
