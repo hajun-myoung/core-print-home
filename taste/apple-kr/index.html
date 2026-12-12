@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · 한국 제품 홈</title>
+<style>
+@font-face {
+  font-family: Pretendard;
+  src: url("../../public/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --taste-ground: #f5f5f7;
+  --taste-ink: #1d1d1f;
+  --taste-ink-soft: #6e6e73;
+  --taste-line: rgba(0, 0, 0, .16);
+  --taste-accent: #0071e3;
+  --taste-link: #0066cc;
+  --taste-bright: #2997ff;
+  --taste-white: #fff;
+  --taste-dark: #000;
+  --taste-sans: Pretendard, system-ui, sans-serif;
+  --taste-radius: 980px;
+  --taste-ease: cubic-bezier(.4, 0, .6, 1);
+}
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · 한국 제품 홈
+Source: https://www.apple.com/kr/ · 2026-12-12 · source.png is the reference: not committed, remove it before sharing
+Feels: 넓은 여백 속에 제품 하나를 크게 담고, 짧은 문장과 파란 버튼으로 시선을 이끈다.
+Rules:
+  - #f5f5f7 위에 #1d1d1f, 검은 면에는 #f5f5f7과 #2997ff. 전폭 장면 사이에는 12px의 흰 여백.
+  - 가운데 정렬한 제목 600 56/66 자간 0, 한 줄 설명 400 28/35 .007em. 작은 화면은 32/38과 19/25 .012em.
+  - 제목에서 설명까지 6px, 버튼까지 다시 20px. 제품은 그 아래 중앙에서 화면 높이의 약 1/2을 차지.
+  - 버튼은 17/20과 11px 21px 안쪽 여백, 980px 반경. 1px #0066cc 외곽선과 #0071e3 채움, 호버 즉시 전환.
+  - 상단 메뉴는 12/12, 흰색 80%와 blur(20px). 색상만 320ms cubic-bezier(.4,0,.6,1) 전환.
+  - 두 칸 제품 제목 600 40/44, 설명 400 21/27 .011em. 작은 버튼은 14/18에 안쪽 여백 8px 15px.
+Swaps: SF Pro KR, Display, Text → Pretendard (SIL OFL). 제품과 사진은 직접 그린 SVG. 원본 비교 화면만 1/2 크기.
+Avoid: 둥근 섹션 모서리, 패널 그림자, 장식용 배지, 떠오르는 버튼.
+-->
+<template id="source" data-name="Source · apple.com/kr · 1440 × 900" data-w="720">
+  <style>:host{display:block;background:white}img{display:block;width:100%}</style>
+  <img src="source.png" alt="한국 홈페이지의 첫 화면">
+</template>
+
+<template id="palette" data-name="Palette · 밝은 면과 어두운 면" data-w="640">
+  <style>
+    :host{display:block;background:var(--taste-white);color:var(--taste-ink);font:14px/20px var(--taste-sans)}
+    section{padding:28px}header{display:flex;height:118px;outline:1px solid var(--taste-line)}
+    div{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+    span:before{content:"";display:block;background:var(--color);width:27px;height:22px;outline:1px solid var(--taste-line);margin-bottom:6px}
+    small{color:var(--taste-ink-soft);display:block}
+  </style>
+  <section><header>
+    <i style="flex:5217;background:var(--taste-ground)"></i><i style="flex:3325;background:black"></i><i style="flex:1296;background:#e8e8ed66"></i>
+    <i style="flex:996;background:#5a122c"></i><i style="flex:124;background:#fafafc"></i><i style="flex:63;background:white"></i><i style="flex:36;background:var(--taste-accent)"></i>
+  </header><div>
+    <span style="--color:#f5f5f7">#f5f5f7<small>제품 배경 · 47.2%</small></span>
+    <span style="--color:black">#000000<small>어두운 배경 · 30.1%</small></span>
+    <span style="--color:#e8e8ed66">#e8e8ed 40%<small>보조 면 · 11.7%</small></span>
+    <span style="--color:#5a122c">#5a122c<small>시즌 배경 · 9%</small></span>
+    <span style="--color:#fafafc">#fafafc<small>메뉴 확장 · 1.1%</small></span>
+    <span style="--color:white">#ffffff 80%<small>메뉴 · 0.6%</small></span>
+    <span style="--color:#0071e3">#0071e3<small>주요 동작 · 0.3%</small></span>
+    <span style="--color:#0066cc">#0066cc<small>링크와 테두리</small></span>
+    <span style="--color:#2997ff">#2997ff<small>어두운 면의 링크</small></span>
+    <span style="--color:#1d1d1f">#1d1d1f<small>제목과 설명</small></span>
+    <span style="--color:#6e6e73">#6e6e73<small>보조 문구</small></span>
+    <span style="--color:#00000029">#000000 16%<small>구분선</small></span>
+  </div></section>
+</template>
+
+<template id="fonts" data-name="Fonts · Pretendard Variable" data-w="570">
+  <style>
+    :host{display:block;background:white;color:var(--taste-ink);font:17px/27px var(--taste-sans)}
+    section{padding:30px}small{color:var(--taste-ink-soft)}strong{display:block;font:600 94px/1.18 var(--taste-sans)}
+    p{border-top:1px solid var(--taste-line);padding-top:16px}
+  </style>
+  <section>Pretendard Variable <small>← SF Pro KR / Text / Display</small>
+    <strong>Aa 한글</strong>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789
+    <p>400　한 줄 설명과 본문<br><span style="font-weight:600">600　제품명과 탐색 제목</span><br><b>700　강조 문구</b></p>
+  </section>
+</template>
+
+<template id="scale" data-name="Type scale · 제품명부터 각주까지" data-w="660">
+  <style>
+    :host{display:block;background:white;color:var(--taste-ink);font-family:var(--taste-sans)}
+    article{padding:10px 28px 26px}small{display:block;color:var(--taste-ink-soft);font:12px/16px var(--taste-sans);margin:16px 0 4px}
+  </style>
+  <article>
+    <small>제품명 · 600 · 56/66 · 0</small><div style="font:600 56px/66px var(--taste-sans)">Spectrum</div>
+    <small>보조 제품 · 600 · 40/44 · 0</small><div style="font:600 40px/44px var(--taste-sans)">다시 만난 색.</div>
+    <small>모바일 제목 · 600 · 32/38 · 0</small><div style="font:600 32px/38px var(--taste-sans)">모든 각도에서.</div>
+    <small>주요 설명 · 400 · 28/35 · .007em</small><div style="font:28px/35px var(--taste-sans);letter-spacing:.007em">한눈에 담기는 넓은 세상.</div>
+    <small>중간 화면 · 400 / 600 · 24/31, 24/28 · .009em</small><div style="font:24px/31px var(--taste-sans);letter-spacing:.009em">하루 종일. <span style="font-weight:600;line-height:28px">그리고 더 오래.</span></div>
+    <small>타일 · 400 · 21/27–28.5 · .011em</small><div style="font:21px/27px var(--taste-sans);letter-spacing:.011em">더 가뿐하게 떠나는 여행.</div>
+    <small>모바일 설명 · 400 · 19/25 · .012em</small><div style="font:19px/25px var(--taste-sans);letter-spacing:.012em">선명한 순간을 간직하세요.</div>
+    <small>본문과 동작 · 400 · 17/27, 17/20 · 0</small><div style="font:17px/27px var(--taste-sans)">원하는 색상을 선택하세요.</div>
+    <small>작은 동작 · 400 · 14/18 · 0</small><div style="font:14px/18px var(--taste-sans)">비교하러 가기</div>
+    <small>메뉴와 각주 · 400 / 600 · 12/12, 12/16 · 0</small><div style="font:12px/16px var(--taste-sans)"><span style="font-weight:600">제품 정보</span>　일부 색상은 한정 수량입니다.</div>
+    <small>등록 정보 · 400 · 11/14.6 · 0</small><div style="font:11px/14.6px var(--taste-sans)">판매처 안내</div>
+  </article>
+</template>
+
+<template id="signature" data-name="Signature · 겹친 두 가지 마감" data-w="960">
+  <style>
+    :host{display:block;background:var(--taste-ground);color:var(--taste-ink);font-family:var(--taste-sans);text-align:center}
+    h2{padding-top:55px;font:600 56px/66px var(--taste-sans);margin:0}
+    p{margin:6px 0 20px;font:28px/35px var(--taste-sans);letter-spacing:.007em}
+    div{display:flex;gap:17px;justify-content:center}
+    svg{display:block;margin:15px auto 0;padding-bottom:33px}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 21px;
+  font: 400 17px/20px var(--taste-sans);
+  color: var(--taste-white);
+  border: 1px solid transparent;
+  border-radius: var(--taste-radius);
+  background: var(--taste-accent);
+  cursor: pointer;
+}
+.outline {
+  color: var(--taste-link);
+  border-color: currentColor;
+  background: transparent;
+}
+.button:hover, .button.hover { background: #0077ed; color: white; border-color: transparent; }
+.button:active, .button.pressed { background: #006edb; color: white; }
+.button:focus-visible, .button.focus { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+.button:disabled { opacity: .42; pointer-events: none; }
+  </style>
+  <h2>Folio</h2><p>펼치는 순간, 더 넓어진 일상.</p>
+  <div><button class="button">기능 둘러보기</button><button class="button outline">색상 고르기</button></div>
+  <svg width="500" height="420" viewBox="0 0 500 420" aria-label="와인색 접이식 기기 뒷면과 두 화면을 펼친 은색 기기" role="img">
+    <defs>
+      <linearGradient id="steel"><stop stop-color="#343132"/><stop offset=".025" stop-color="#fff"/><stop offset=".05" stop-color="#3d3a37"/><stop offset=".5" stop-color="#ada698"/><stop offset=".95" stop-color="#3a3734"/><stop offset=".99" stop-color="#faf9ef"/><stop offset="1" stop-color="#32302d"/></linearGradient>
+      <linearGradient id="ruby" x2=".7" y2="1"><stop stop-color="#edb3b4"/><stop offset=".12" stop-color="#8a4d55"/><stop offset=".6" stop-color="#5c3037"/><stop offset="1" stop-color="#331921"/></linearGradient>
+      <radialGradient id="lens"><stop stop-color="#090819"/><stop offset=".4" stop-color="#10132b"/><stop offset=".54" stop-color="#383341"/><stop offset=".6" stop-color="#09070a"/><stop offset=".91" stop-color="#161517"/><stop offset="1" stop-color="#915960"/></radialGradient>
+      <linearGradient id="sky" x2=".1" y2="1"><stop stop-color="#74a9d1"/><stop offset=".43" stop-color="#ffe5ba"/><stop offset="1" stop-color="#6b3953"/></linearGradient>
+      <linearGradient id="fold"><stop stop-color="white" stop-opacity=".28"/><stop offset=".45" stop-opacity="0"/><stop offset=".5" stop-opacity=".28"/><stop offset=".54" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-opacity="0"/></linearGradient>
+      <g id="camera"><circle r="23" fill="url(#lens)" stroke="#321d28" stroke-width="3"/><ellipse rx="5" ry="3" cy="-7" fill="#bbaeff" opacity=".6"/></g>
+      <path id="screen" d="M136 96 Q125 95 125 116 V385 Q125 405 142 404 L302 391 458 404 Q477 405 477 386 V114 Q477 95 459 96 L301 109Z"/>
+      <clipPath id="glass"><use href="#screen"/></clipPath>
+      <g id="apps">
+        <rect width="29" height="29" rx="8" fill="#fff"/><circle cx="15" cy="15" r="10" fill="#f89a63"/>
+        <rect x="45" width="29" height="29" rx="8" fill="#34b979"/><path d="M52 7q0 15 15 15" stroke="white" stroke-width="5" fill="none"/>
+        <rect x="90" width="29" height="29" rx="8" fill="#2288ff"/><path d="M94 8l10 10 11-10" stroke="white" stroke-width="3" fill="none"/>
+        <rect x="135" width="29" height="29" rx="8" fill="#ff566a"/><path d="M144 8v14l12-7Z" fill="white"/>
+      </g>
+    </defs>
+    <path d="M12 44Q12 -1 52 5L153 18Q181 22 181 58V371Q181 398 153 402L48 414Q12 416 12 374Z" fill="url(#ruby)" stroke="#67363e" stroke-width="2"/>
+    <path d="M22 395V42Q23 3 54 8L151 21" fill="none" stroke="#f7c2c2" stroke-width="3" opacity=".55"/>
+    <path d="M16 45H33M16 345H33" stroke="#4a2026" stroke-width="4"/>
+    <rect x="34" y="20" width="134" height="104" rx="29" fill="url(#ruby)" stroke="#ae777b" transform="skewY(5)"/>
+    <use href="#camera" x="64" y="52"/><use href="#camera" x="64" y="105"/><use href="#camera" x="111" y="82"/>
+    <circle cx="147" cy="55" r="8" fill="#faece4" stroke="silver"/>
+    <use href="#screen" stroke="url(#steel)" stroke-width="26"/><use href="#screen" stroke="#151516" stroke-width="13"/>
+    <g clip-path="url(#glass)">
+      <rect x="120" y="90" width="360" height="320" fill="url(#sky)"/>
+      <path d="M110 266L187 207 222 220 290 182 372 254 426 214 502 230V414H110" fill="#776778"/>
+      <path d="M110 275Q246 291 350 224T490 220V414H110" fill="#b58265"/>
+      <path d="M110 321Q230 236 346 275T490 246V414H110" fill="#573241"/>
+      <path d="M110 340Q281 412 490 266V423H110" fill="#ce9b7e"/>
+      <rect x="150" y="144" width="126" height="108" rx="14" fill="#436ba3" opacity=".84"/>
+      <circle cx="247" cy="166" r="12" fill="#fff3ba"/>
+      <text x="164" y="185" fill="white" font-size="24">21°</text><text x="164" y="232" fill="white" font-size="14">Seoul</text>
+      <use href="#apps" x="318" y="137" transform="scale(.96 1)"/><use href="#apps" x="318" y="185" transform="scale(.96 1)"/>
+      <rect x="196" y="342" width="210" height="46" rx="18" fill="#fff" opacity=".4"/><use href="#apps" x="219" y="351"/>
+      <rect x="120" y="90" width="360" height="320" fill="url(#fold)"/>
+    </g>
+  </svg>
+</template>
+
+<template id="actions" data-name="Button · 기본, 호버, 누름, 포커스, 비활성" data-w="650">
+  <style>
+    :host{display:block;background:var(--taste-ground)}
+    div{display:flex;gap:17px;padding:24px;justify-content:center}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 21px;
+  font: 400 17px/20px var(--taste-sans);
+  color: var(--taste-white);
+  border: 1px solid transparent;
+  border-radius: var(--taste-radius);
+  background: var(--taste-accent);
+  cursor: pointer;
+}
+.outline {
+  color: var(--taste-link);
+  border-color: currentColor;
+  background: transparent;
+}
+.button:hover, .button.hover { background: #0077ed; color: white; border-color: transparent; }
+.button:active, .button.pressed { background: #006edb; color: white; }
+.button:focus-visible, .button.focus { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+.button:disabled { opacity: .42; pointer-events: none; }
+  </style>
+  <div><button class="button">살펴보기</button><button class="button hover">살펴보기</button><button class="button pressed">살펴보기</button><button class="button focus">살펴보기</button><button class="button" disabled>살펴보기</button></div>
+  <div><button class="button outline">비교하기</button><button class="button outline hover">비교하기</button><button class="button outline pressed">비교하기</button><button class="button outline focus">비교하기</button><button class="button outline" disabled>비교하기</button></div>
+</template>
+
+<template id="navigation" data-name="Menu · 상단 탐색과 선택 상태" data-w="600">
+  <style>
+    :host{display:block;background:white;font:12px/12px var(--taste-sans)}
+    nav{display:flex;align-items:center;justify-content:space-around;height:44px;background:#fffc;backdrop-filter:blur(20px)}
+    a{color:#000c;text-decoration:none;transition:color .32s var(--taste-ease)}
+    a:hover,a:active,a[aria-current]{color:black}a:focus-visible{outline:2px solid var(--taste-accent);outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){a{transition:none}}
+  </style>
+  <nav><a href="#intro" aria-current="page">한눈에 보기</a><a href="#compare">모델 비교</a><a href="#sizes">크기</a><a href="#finishes">마감</a><a href="#help">도움말</a></nav>
+</template>
+
+<template id="contrast" data-name="Link · 어두운 배경에서의 작은 동작" data-w="420">
+  <style>
+    :host{display:flex;justify-content:center;gap:14px;padding:32px;background:var(--taste-dark)}
+    a{font:14px/18px var(--taste-sans);color:var(--taste-bright);border-radius:var(--taste-radius);border:1px solid currentColor;text-decoration:none;padding:8px 15px}
+    a:hover,a.on{background:var(--taste-accent);border-color:transparent;color:white}a:active{opacity:.85}a:focus-visible{outline:2px solid white;outline-offset:3px}
+  </style>
+  <a href="#gallery">사진 보기</a><a class="on" href="#gallery">사진 보기</a>
+</template>
+
+<template id="motion" data-name="Motion · 갤러리 재생 위치" data-w="360">
+  <style>
+    :host{display:grid;place-items:center;background:white;height:80px;position:relative}
+    div{display:flex;align-items:center;gap:14px}i{width:6px;height:6px;border-radius:999px;background:#0007}
+    i:first-child{width:32px;overflow:hidden}i:first-child:after{content:"";display:block;height:100%;background:var(--taste-ink);animation:advance 6s linear infinite}
+    @keyframes advance{0%{width:0}80%,100%{width:100%}}
+    button{position:absolute;right:22px;border:0;border-radius:50%;width:28px;height:28px;background:#e8e8ed;color:var(--taste-ink);cursor:pointer}
+    button:hover{background:#ddd}button:active{background:#ccc}button:focus-visible{outline:2px solid var(--taste-accent)}
+    @media(prefers-reduced-motion:reduce){i:first-child:after{animation:none}button{display:none}}
+  </style>
+  <div><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button aria-label="일시 정지">Ⅱ</button>
+</template>
+<script>
+taste.setup('motion',root=>{
+  const button=root.querySelector('button')
+  button.onclick=()=>{
+    const animation=root.querySelector('i').getAnimations({subtree:true})[0]
+    if (!animation) return
+    const pause=animation.playState==='running'
+    if(pause) animation.pause()
+    else animation.play()
+    button.textContent=pause?'▶':'Ⅱ'
+    button.setAttribute('aria-label',pause?'재생':'일시 정지')
+  }
+})
+</script>
+
+<template id="application" data-name="Application · 인쇄 미리보기" data-w="560">
+  <style>
+    :host{display:block;text-align:center;background:var(--taste-ground);color:var(--taste-ink);font:17px/27px var(--taste-sans)}
+    section{padding:32px}h3{font:600 40px/44px var(--taste-sans);margin:0}
+    strong{display:block;font:700 126px/1.3 var(--taste-sans)}
+    .pattern{color:transparent;background:radial-gradient(circle,#fff 1px,var(--taste-ink) 1.35px) 0 0/4px 4px;background-clip:text;-webkit-text-stroke:2px var(--taste-ink)}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 21px;
+  font: 400 17px/20px var(--taste-sans);
+  color: var(--taste-white);
+  border: 1px solid transparent;
+  border-radius: var(--taste-radius);
+  background: var(--taste-accent);
+  cursor: pointer;
+}
+.outline {
+  color: var(--taste-link);
+  border-color: currentColor;
+  background: transparent;
+}
+.button:hover, .button.hover { background: #0077ed; color: white; border-color: transparent; }
+.button:active, .button.pressed { background: #006edb; color: white; }
+.button:focus-visible, .button.focus { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+.button:disabled { opacity: .42; pointer-events: none; }
+  </style>
+  <section><h3>출력 미리보기</h3><strong class="pattern">인쇄</strong><button class="button">원본으로 보기</button></section>
+</template>
+<script>
+taste.setup('application',root=>{
+  const button=root.querySelector('button')
+  button.onclick=()=>button.textContent=root.querySelector('strong').classList.toggle('pattern')?'원본으로 보기':'패턴으로 보기'
+})
+</script>
+</body>
+</html>

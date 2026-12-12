@@ -37,6 +37,8 @@
     "**/*.mts"
   ],
   "exclude": [
+    "worktrees",
+    "release-integration",
     "node_modules",
     "worker",
     "db",

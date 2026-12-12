@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: "CorePrint | 더 적게 쓰고, 그대로 선명하게",
       description: "기존 프린터는 그대로, 잉크와 토너 낭비만 줄이는 출력 최적화 소프트웨어",
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "CorePrint 공간 패턴 기반 출력 최적화" }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "CorePrint 가상 프린터 소개 이미지" }],
     },
     twitter: {
       card: "summary_large_image",
